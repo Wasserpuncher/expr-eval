@@ -244,7 +244,10 @@ def _apply_binary(op, a, b):
         if op == "%":
             return a % b
         if op == "**":
-            return a ** b
+            result = a ** b
+            if isinstance(result, complex):
+                raise ExprError("Komplexes Ergebnis bei Potenzierung")
+            return result
     except ZeroDivisionError as exc:
         raise ExprError("Division durch Null") from exc
     raise ExprError(f"Unbekannter Operator '{op}'")  # pragma: no cover

@@ -136,6 +136,12 @@ class TestSemantics(unittest.TestCase):
     def test_power_right_associative(self):
         self.assertEqual(evaluate("2**3**2"), 512)
 
+    def test_powers_stay_real(self):
+        with self.assertRaises(ExprError):
+            evaluate("(-1)**0.5")
+        self.assertEqual(evaluate("(-2)**3"), -8)
+        self.assertEqual(evaluate("4**0.5"), 2)
+
     def test_power_negative_exponent(self):
         self.assertAlmostEqual(evaluate("2**-2"), 0.25)
 
